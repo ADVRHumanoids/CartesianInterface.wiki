@@ -110,5 +110,7 @@ A list of supported tasks/constraints, together with a list of supported paramet
     - `task_name/set_task_properties`
     - `task_name/spawn_marker`
     - `task_name/clear_marker`
+- Interactive markers:
+
 
 # Programmatic API
