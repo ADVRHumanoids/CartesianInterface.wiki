@@ -4,7 +4,7 @@
 - [[ROS API explained|Get-started!#ros-api-explained]]
 
 
-*
+**[[Programmatic API|Get-started!#programmatic-api]]**
 
 # ROS Cartesian Server
 ## Writing an IK problem for your robot
