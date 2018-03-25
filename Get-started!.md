@@ -103,10 +103,12 @@ A list of supported tasks/constraints, together with a list of supported paramet
 - Actions:
     - `task_name/reach`
 - Services:
+    - `load_controller`
     - `task_name/activate`
     - `task_name/toggle_position_mode`
     - `task_name/get_task_info`
     - `task_name/set_task_properties`
-    - `task_name/set_task_properties`
+    - `task_name/spawn_marker`
+    - `task_name/clear_marker`
 
 # Programmatic API
