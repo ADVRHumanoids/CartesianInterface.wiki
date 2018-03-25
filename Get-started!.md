@@ -96,5 +96,17 @@ TaskMidA:
 A list of supported tasks/constraints, together with a list of supported parameters, can be found [here](Supported-tasks-and-constraints)
 
 ## ROS API explained
+- Namespace: `/xbotcore/cartesian`
+- Topics: 
+    - `task_name/state`
+    - `task_name/reference`
+- Actions:
+    - `task_name/reach`
+- Services:
+    - `task_name/activate`
+    - `task_name/toggle_position_mode`
+    - `task_name/get_task_info`
+    - `task_name/set_task_properties`
+    - `task_name/set_task_properties`
 
 # Programmatic API
