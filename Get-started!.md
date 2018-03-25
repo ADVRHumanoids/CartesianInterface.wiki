@@ -12,7 +12,9 @@ two purposes:
 1) Loading and executing an instance (i.e. one specific implementation) of the *CartesianInterface* class
 2) Exposing a full ROS interface through topics, services, and actions
 ## Running the ROS Cartesian Server
-The ROS Cartesian Server is run by simply writing on the command line `rosrun cartesian_interface ros_server_node`. However, the Cartesian Server needs some information in order to run properly.
+The ROS Cartesian Server is run by simply writing on the command line `rosrun cartesian_interface ros_server_node`. 
+
+However, the Cartesian Server needs some information in order to run properly.
 At the current time, the most convenient way of using it is from within the *XBotCore* environment.
 If you have already integrated your robot with the XbotCore framework, then it means that you did
 set the path to your **Xbot config file** by calling `set_xbot_config  /path/to/config_file` (you can 
@@ -26,7 +28,7 @@ these steps:
    - a subnode `constraints` whose value is a list of constraints
    - the description of each task/constraint that is listed above
 
-Further information on how to write a problem description is provided in the [following section](Get-started!#writing-an-ik-problem-for-your-robot). The resulting structure should be as in the following example:
+Further information on how to write a problem description is provided in the [following section](Get-started!#writing-an-ik-problem-for-your-robot). The resulting structure should be as in the following example of a three-stack IK proble for a humanoid robot:
 ```yaml
 CartesianInterface:
   solver: "OpenSot"
@@ -55,15 +57,41 @@ CartesianInterface:
     
     LeftHand:
       type: "Cartesian"
-      distal_link: "LWrMot3"
+      distal_link: "left_hand"
       lambda: 0.1
     
     RightHand:
       type: "Cartesian"
-      distal_link: "RWrMot3"
+      distal_link: "right_hand"
       lambda: 0.1
 ```
 ## Writing an IK problem for your robot
+A useful feature of the ROS Cartesian Server is that it enables the user to quickly specify
+rather complex IK problems from a configuration file, without the need to edit any source code.
+This is done by customizing the `problem_description`, as it was briefly explained in the previous section.
+More in detail, CartesianInterface supports hierarchical optimization problems: therefore, *hard priorities*
+can be assigned to tasks or combination of task, in such a way that low priority task will never affect higher priority tasks. Finally, all priority levels can be subject to equality and inequality constraint.
+The kind of IK problem that is described above can be simply modeled as follows
+1) First, we need to specify, for each priority level, a list of tasks. These tasks are aggregated together in a weighted manner, in order to model *soft priorities*. In terms of YAML nodes, this is achieved with the `stack` node, whose elements are vectors of strings that represent *task labels*. 
+```yaml
+problem_description:
+    stack:
+      - ["TaskHigh"]
+      - ["TaskMidA", "TaskMidB", "TaskMidC"]
+      - ["TaskLow"]
+```
+2) Then, we need to specify *global constraints* that apply to all hierarchy levels. This is done with the `constraints` YAML node, which is a vector of string representing *constraint labels*.
+```yaml
+problem_description:
+    constraints: ["Constraint1", "Constraint2"]
+```
+3) Finally, for each task/constraint label that we introduced during the previous steps, we need to 
+provide nodes specifying the kind of task/constraint, and its parameters. For example, we specify that `TaskMidA` is indeed a cartesian task from the world to the left hand.
+```yaml
+TaskMidA:
+  type: "Cartesian"
+  distal_link: "left_hand"
+```
 ## ROS API explained
 
 # Programmatic API
