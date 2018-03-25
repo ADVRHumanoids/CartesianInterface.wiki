@@ -1,5 +1,5 @@
 # Table of contents
-**[[Introduction|XBotInterface#introduction]]**
+**[[ROS Cartesian Server|Get-started!#introduction]]**
 - [[What is XBotInterface|XBotInterface#what-is-xbotinterface]]
 - [[Main features at a glance|XBotInterface#main-features-at-a-glance]]
 
