@@ -11,12 +11,20 @@ All tasks inherit the following parameters:
 - `base_link` (default is `world`)
 - `orientation_gain` (default is one)
 ### Center of mass
-- `type = "Com"
+- `type = "Com"`
 ### Postural
-- `type = "Postural"
-- `weight` can be given as a `joint name -> joint weight` map
+- `type = "Postural"`
+- `weight` can be given as a `joint name -> joint weight` map:
+```yaml
+Postural:
+      type: "Postural"
+      weight:
+        WaistLat: 5.0
+        LKneePitch: 0.1
+        RKneePitch: 0.1
+```
 ## Supported constraints
 ### Joint limits
-- `type = "JointLimits"
+- `type = "JointLimits"`
 ### Joint velocity limits
-- `type = "VelocityLimits"
+- `type = "VelocityLimits"`
