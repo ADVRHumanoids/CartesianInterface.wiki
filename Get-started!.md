@@ -92,6 +92,9 @@ TaskMidA:
   type: "Cartesian"
   distal_link: "left_hand"
 ```
+
+A list of supported tasks/constraints, together with a list of supported parameters, can be found [here](Supported-tasks-and-constraints)
+
 ## ROS API explained
 
 # Programmatic API
