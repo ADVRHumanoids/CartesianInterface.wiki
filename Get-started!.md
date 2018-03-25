@@ -1,11 +1,12 @@
 # Table of contents
 **[[ROS Cartesian Server|Get-started!#ros-cartesian-server]]**
-- [[What is XBotInterface|Get-started!#what-is-xbotinterface]]
-- [[Main features at a glance|Get-started!#main-features-at-a-glance]]
-**[[Programmatic API|Get-started!#programmatic-api]]**
-- [[What is XBotInterface|Get-started!#what-is-xbotinterface]]
-- [[Main features at a glance|Get-started!#main-features-at-a-glance]]
+- [[Writing an IK problem for your robot|Get-started!#writing-an-ik-problem-for-your-robot]]
+- [[ROS API explained|Get-started!#ros-api-explained]]
+
+
+*
 
 # ROS Cartesian Server
-
+## Writing an IK problem for your robot
+## ROS API explained
 # Programmatic API
