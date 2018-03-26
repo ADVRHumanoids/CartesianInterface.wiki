@@ -10,8 +10,14 @@ All tasks inherit the following parameters:
 - `distal_link`
 - `base_link` (default is `world`)
 - `orientation_gain` (default is one)
+#### Integration state:
+- send references via ROS topics / actions: **YES**
+- interactive control (RVIZ): **YES**
 ### Center of mass
 - `type = "Com"`
+#### Integration state:
+- send references via ROS topics / actions: **YES**
+- interactive control (RVIZ): **NO**
 ### Postural
 - `type = "Postural"`
 - `weight` can be given as a `joint name -> joint weight` map:
@@ -23,6 +29,9 @@ Postural:
         LKneePitch: 0.1
         RKneePitch: 0.1
 ```
+#### Integration state:
+- send references via ROS topics / actions: **NO**
+- interactive control (RVIZ): **NO**
 ## Supported constraints
 ### Joint limits
 - `type = "JointLimits"`
