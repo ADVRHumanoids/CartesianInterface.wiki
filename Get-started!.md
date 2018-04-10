@@ -98,19 +98,23 @@ A list of supported tasks/constraints, together with a list of supported paramet
 ## ROS API explained
 - Namespace: `/xbotcore/cartesian`
 - Topics: 
-    - `task_name/state`
-    - `task_name/reference`
+    - `task_name/state` (type `geometry_msgs/PoseStamped`): current end effector pose according
+to the current IK solution
+    - `task_name/reference` (type `geometry_msgs/PoseStamped`): user-defined task-space reference to be continuously followed
 - Actions:
-    - `task_name/reach`
+    - `task_name/reach` (type `cartesian_interface/ReachPose`): reach a given pose in a given amount of time (possibly with specified waypoints)
 - Services:
-    - `load_controller`
-    - `task_name/activate`
-    - `task_name/toggle_position_mode`
-    - `task_name/get_task_info`
-    - `task_name/set_task_properties`
+    - `load_controller`: load the specified cartesian controller at run-time
+    - `task_name/activate`: activate/deactivate task
+    - `task_name/toggle_position_mode`: activate/deactivate task position tracking
+    - `task_name/get_task_info`: get information about the task (base link name, control mode, task state)
+    - `task_name/set_task_properties`: set task properties (base link name, control mode)
     - `task_name/spawn_marker`
     - `task_name/clear_marker`
 - Interactive markers:
+    - right click to display the menu
+    - continuous mode / way-point definition mode
+    - reset marker position
 
 
 # Programmatic API
