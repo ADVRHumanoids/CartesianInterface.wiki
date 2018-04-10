@@ -91,6 +91,8 @@ provide nodes specifying the kind of task/constraint, and its parameters. For ex
 TaskMidA:
   type: "Cartesian"
   distal_link: "left_hand"
+  base_link: "world" # optional, defaults to "world"
+  lambda: 0.1 # optional, defaults to 1.0
 ```
 
 A list of supported tasks/constraints, together with a list of supported parameters, can be found [here](Supported-tasks-and-constraints)
