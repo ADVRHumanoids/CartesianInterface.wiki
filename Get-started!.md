@@ -11,11 +11,13 @@ The *ROS Cartesian Server* is the core of the CartesianInterface ROS API. It is 
 two purposes:
 1) Loading and executing an instance (i.e. one specific implementation) of the *CartesianInterface* class
 2) Exposing a full ROS interface through topics, services, and actions
+3) Through an external node, it also exposes an Rviz interface based on *interactive markers*
 ## Running the ROS Cartesian Server
 The ROS Cartesian Server is run by simply writing on the command line `rosrun cartesian_interface ros_server_node`. 
 
 However, the Cartesian Server needs some information in order to run properly.
-At the current time, the most convenient way of using it is from within the *XBotCore* environment.
+At the current time, there are two ways of configuring the node: via the *XBotCore* YAML file, or via *ROS parameters*.
+### Configuration via XBotCore YAML file
 If you have already integrated your robot with the XbotCore framework, then it means that you did
 set the path to your **Xbot config file** by calling `set_xbot_config  /path/to/config_file` (you can 
 get the path by calling `get_xbot_config`). It is now easy to integrate the Cartesian Server by following 
@@ -65,6 +67,8 @@ CartesianInterface:
       distal_link: "right_hand"
       lambda: 0.1
 ```
+### Configuration via ROS parameters
+**TBD**
 ## Writing an IK problem for your robot
 A useful feature of the ROS Cartesian Server is that it enables the user to quickly specify
 rather complex IK problems from a configuration file, without the need to edit any source code.
