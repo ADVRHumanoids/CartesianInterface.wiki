@@ -67,6 +67,7 @@ CartesianInterface:
       distal_link: "right_hand"
       lambda: 0.1
 ```
+**NOTE**: to specify that the XBot config should be used, the `ros_server_node` needs the private parameter `~/use_xbot_config` to be set `true`: `rosrun cartesian_interface ros_server_node _use_xbot_config:=true`
 ### Configuration via ROS parameters
 **TBD**
 ## Writing an IK problem for your robot
