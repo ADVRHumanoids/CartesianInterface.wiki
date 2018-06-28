@@ -106,11 +106,11 @@ A list of supported tasks/constraints, together with a list of supported paramet
 - Topics: 
     - `task_name/state` (type `geometry_msgs/PoseStamped`): current end effector pose according
 to the current IK solution
-    - `task_name/reference` (type `geometry_msgs/PoseStamped`): user-defined task-space reference to be continuously followed
+    - `task_name/reference` (type `geometry_msgs/PoseStamped`): user-defined task-space reference to be continuously followed *w.r.t. the task base link* (see `get_task_info` service)
 - Actions:
     - `task_name/reach` (type `cartesian_interface/ReachPose`): reach a given pose in a given amount of time (possibly with specified waypoints)
 - Services:
-    - `load_controller`: load the specified cartesian controller at run-time
+    - `load_controller`: load the specified cartesian controller at run-time (`libCartesianCONTROLLERNAME.so` must be found inside some path defined in `LD_LIBRARY_PATH` environment variable)
     - `task_name/activate`: activate/deactivate task
     - `task_name/toggle_position_mode`: activate/deactivate task position tracking
     - `task_name/get_task_info`: get information about the task (base link name, control mode, task state)
