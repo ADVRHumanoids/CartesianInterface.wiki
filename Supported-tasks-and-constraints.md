@@ -17,7 +17,7 @@ All tasks inherit the following parameters:
 - `type = "Com"`
 #### Integration state:
 - send references via ROS topics / actions: **YES**
-- interactive control (RVIZ): **NO**
+- interactive control (RVIZ): **YES**
 ### Postural
 - `type = "Postural"`
 - `weight` can be given as a `joint name -> joint weight` map:
@@ -30,8 +30,8 @@ Postural:
         RKneePitch: 0.1
 ```
 #### Integration state:
-- send references via ROS topics / actions: **NO**
-- interactive control (RVIZ): **NO**
+- send references via ROS topics / actions: **YES**
+- interactive control (RVIZ): **YeS**
 ## Supported constraints
 ### Joint limits
 - `type = "JointLimits"`
