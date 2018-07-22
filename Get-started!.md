@@ -114,16 +114,16 @@ to the current IK solution
     - `task_name/reach` (type `cartesian_interface/ReachPose`): reach a given pose in a given amount of time (possibly with specified waypoints)
 - Services:
     - `load_controller`: load the specified cartesian controller at run-time (`libCartesianCONTROLLERNAME.so` must be found inside some path defined in `LD_LIBRARY_PATH` environment variable)
-    - `task_name/activate`: activate/deactivate task
-    - `task_name/toggle_position_mode`: activate/deactivate task position tracking
-    - `task_name/get_task_info`: get information about the task (base link name, control mode, task state)
+    - `task_name/get_task_properties`: get information about the task (base link name, control mode, task state)
     - `task_name/set_task_properties`: set task properties (base link name, control mode)
     - `task_name/spawn_marker`
     - `task_name/clear_marker`
 - Interactive markers:
     - right click to display the menu
-    - continuous mode / way-point definition mode
+    - continuous mode / point-to-point trajectory mode
     - reset marker position
+    - local/global control
+    - base link change
 
 
 # Programmatic API
