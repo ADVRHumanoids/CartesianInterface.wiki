@@ -71,7 +71,13 @@ CartesianInterface:
 
  `rosrun cartesian_interface ros_server_node _use_xbot_config:=true`
 ### Configuration via ROS parameters
-**TBD**
+1) upload the robot URDF to `/robot_description` parameter
+2) upload the robot SRDF to `/robot_description_semantic` parameter
+3) upload the [cartesian control problem description](https://github.com/ADVRHumanoids/CartesianInterface/wiki/Get-started!#writing-an-ik-problem-for-your-robot) to the `/problem_description` parameter
+4) if you just want to visualize the IK solution (no commands sent to the robot): 
+
+    `rosparam set /xbotcore/cartesian/visual_mode true`
+5) `roslaunch cartesian_interface cartesio.launch` runs both cartesian server and interactive marker spawner
 ## Writing an IK problem for your robot
 A useful feature of the ROS Cartesian Server is that it enables the user to quickly specify
 rather complex IK problems from a configuration file, without the need to edit any source code.
