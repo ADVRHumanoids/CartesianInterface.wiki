@@ -116,6 +116,7 @@ A list of supported tasks/constraints, together with a list of supported paramet
     - `task_name/state` (type `geometry_msgs/PoseStamped`): current end effector pose according
 to the current IK solution
     - `task_name/reference` (type `geometry_msgs/PoseStamped`): user-defined task-space reference to be continuously followed *w.r.t. the task base link* (see `get_task_info` service)
+    - `task_name/velocity_reference` (type `geometry_msgs/TwistStamped`): user-defined task-space velocity reference to be continuously followed *w.r.t. the task base link* (see `get_task_properties` service). In order to obtain pure velocity control, the *control mode* must be changed to *velocity* (see `set_task_properties` service)
 - Actions:
     - `task_name/reach` (type `cartesian_interface/ReachPose`): reach a given pose in a given amount of time (possibly with specified waypoints)
 - Services:
