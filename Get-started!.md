@@ -137,3 +137,4 @@ to the current IK solution
 
 
 # Programmatic API
+All the above functionalities are available through an (hopefully) intuitive programmatic API. Names and arguments are similar.
